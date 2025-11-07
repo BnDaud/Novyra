@@ -30,8 +30,8 @@ SECRET_KEY = os.getenv("DJANGO_SECRET")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+ALLOWED_HOSTS = ['novyra.onrender.com', 'localhost', '127.0.0.1']
 
-ALLOWED_HOSTS = []
 
 AUTH_USER_MODEL = "cms.User"
 
