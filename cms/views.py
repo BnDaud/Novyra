@@ -3,6 +3,9 @@ from .models import User , Portfolio ,Blog
 from .serial import UserSerial ,  PortfolioSerial , BlogSerial
 # Create your views here.
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.decorators import api_view
 
 
 
@@ -18,12 +21,24 @@ class UserView(ModelViewSet):
         #print({"request data": request.data , "serializer":serializer} )
         
             return super().create(request, *args, **kwargs)
+        else:
+            # Return error response if serializer is invalid
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-class PotfolioView(ModelViewSet):
+class PortfolioView(ModelViewSet):
     queryset = Portfolio.objects.all()
     serializer_class = PortfolioSerial
     
 class BlogView(ModelViewSet):
     queryset = Blog.objects.all()
     serializer_class = BlogSerial
+    
+
+@api_view(["GET"])
+def getTotal(req):
+    blogs = Blog.objects.count()
+    portfolio = Portfolio.objects.count()
+    user = User.objects.count()
+    
+    return Response({"TotalBlogs": blogs ,"TotalPortfolio": portfolio , "TotalUsers":user} , status=status.HTTP_200_OK)

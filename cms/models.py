@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.utils import timezone
 # Create your models here.
 from django.contrib.auth.models import AbstractUser
 from uuid import uuid4
@@ -8,6 +8,7 @@ class User (AbstractUser):
     id = models.UUIDField(default=uuid4 , primary_key=True , editable=False)
     dp = models.ImageField(blank=False , upload_to="Dpimage/")
     phone = models.CharField(max_length=55 , blank=False)
+    role = models.CharField( default= "Viewer",max_length=50 , choices=(("Admin" ,"Admin") ,("Viewer" ,"Viewer") , ("Editor" ,"Editor")) )
     
     
     
@@ -35,8 +36,12 @@ class Portfolio(models.Model):
     thumbnail = models.ImageField(upload_to="thumbnails/" , blank=True)
     images = models.ManyToManyField(PortfolioImages , related_name="portfolioimages")
     #project_url = models.URLField(default="" , blank=True)
-    is_featured = models.BooleanField(default=False) #to show in home page or not
-    date_completed = models.DateTimeField(blank=True)
+    status = models.CharField(
+    max_length=100,
+    choices=(("Draft", "Draft"), ("Published", "Published")),
+    default="Draft",
+    blank=True)
+    date_completed = models.DateTimeField(blank=True , null=True , default=timezone.now)
     created_at = models.DateTimeField(auto_now_add=True)
     
     updated_at = models.DateTimeField(auto_now=True)
@@ -74,16 +79,22 @@ class Blog(models.Model):
         PAID_ADVERTISING = "paid-advertising", "Paid Advertising"
 
     id = models.UUIDField(default=uuid4 , editable=False, primary_key=True)
-    title = models.CharField(max_length=50)
-    #author = models.ForeignKey(User , on_delete=models.SET_NULL , null=True)
+    title = models.CharField(max_length=200)
+    author = models.CharField(max_length=100 , blank=False)
     content = models.TextField(max_length=10000 , blank=False)
     excerpt = models.TextField(max_length=500, blank=False)
     featured_image = models.ImageField(upload_to="blogs/", blank=True)
     
-    #category = models.CharField(max_length=50 , choices=Categories.choices)
+    category = models.CharField(max_length=200 , choices=Categories.choices)
     #tags = models.CharField(max_length=50 , choices=Tag.choices)
-    is_published = models.BooleanField()
-    created_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(
+    max_length=100,
+    choices=(("Draft", "Draft"), ("Published", "Published")),
+    default="Draft",
+    blank=True,
+)
+
+    created_at = models.DateTimeField(auto_now_add=True )
     updated_at = models.DateTimeField(auto_now=True)
     
     views_count = models.PositiveIntegerField(default=0)
