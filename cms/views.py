@@ -1,6 +1,6 @@
 from django.shortcuts import render
-from .models import User , Portfolio ,Blog
-from .serial import UserSerial ,  PortfolioSerial , BlogSerial
+from .models import User , Portfolio ,Blog , NovyraSettings
+from .serial import UserSerial ,  PortfolioSerial , BlogSerial , NovyrasettingSerial
 # Create your views here.
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.response import Response
@@ -27,7 +27,7 @@ class UserView(ModelViewSet):
 
 
 class PortfolioView(ModelViewSet):
-    queryset = Portfolio.objects.all()
+    queryset = Portfolio.objects.all()[:5]
     serializer_class = PortfolioSerial
     
 class BlogView(ModelViewSet):
@@ -35,10 +35,18 @@ class BlogView(ModelViewSet):
     serializer_class = BlogSerial
     
 
+class Metadataview(ModelViewSet):
+    queryset = NovyraSettings.objects.all()
+    serializer_class = NovyrasettingSerial
+
 @api_view(["GET"])
 def getTotal(req):
     blogs = Blog.objects.count()
     portfolio = Portfolio.objects.count()
     user = User.objects.count()
+   
     
-    return Response({"TotalBlogs": blogs ,"TotalPortfolio": portfolio , "TotalUsers":user} , status=status.HTTP_200_OK)
+    return Response({"TotalBlogs": blogs ,"TotalPortfolio": portfolio , "TotalUsers":user,
+                     } , status=status.HTTP_200_OK)
+
+

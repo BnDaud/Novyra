@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import User , Portfolio , PortfolioImages,Blog
+from .models import User , Portfolio , PortfolioImages,Blog , NovyraSettings
 # Register your models here
 
 class UserAdmin(admin.ModelAdmin):
@@ -33,6 +33,14 @@ class BlogAdmin(admin.ModelAdmin):
                     "excerpt",
                     "featured_image",
                     "views_count"]
+
+
+
+
+
+@admin.register(NovyraSettings)
+class NovyraAdmin(admin.ModelAdmin):
+    list_display = ["sitename" ,"adminemail","tagline","keywords"]
 
 
 admin.site.register(User , UserAdmin)

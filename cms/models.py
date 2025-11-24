@@ -23,8 +23,16 @@ class PortfolioImages(models.Model):
 
 class Portfolio(models.Model):
     class Categories(models.TextChoices):
-        FURNITURE  = "FURNITURE" ,"FURNITURE"
-        ELECTRONICS = "ELECTRONICS" , "ELECTRONICS"
+        DIGITAL_MARKETING = "DIGITAL MARKETING", "DIGITAL MARKETING"
+        SEO_OPTIMIZATION = "SEO OPTIMIZATION", "SEO OPTIMIZATION"
+        AI_MARKETING = "AI MARKETING", "AI MARKETING"
+        BRAND_STRATEGY = "BRAND STRATEGY", "BRAND STRATEGY"
+        WEB_DESIGN = "WEB DESIGN", "WEB DESIGN"
+        SOCIAL_MEDIA = "SOCIAL MEDIA", "SOCIAL MEDIA"
+        EMAIL_CAMPAIGNS = "EMAIL CAMPAIGNS", "EMAIL CAMPAIGNS"
+        INFLUENCER_MARKETING = "INFLUENCER MARKETING", "INFLUENCER MARKETING"
+        CONTENT_CREATION = "CONTENT CREATION", "CONTENT CREATION"
+        PAID_ADVERTISING = "PAID ADVERTISING", "PAID ADVERTISING"
     
     
     id = models.UUIDField(default=uuid4 , editable=False ,  primary_key= True) 
@@ -103,4 +111,26 @@ class Blog(models.Model):
     def __str__(self):
         return f"{self.title}"
     
+
+
+class NovyraSettings(models.Model):
+    sitename= models.CharField(max_length=100 , default= "CMS")
+    tagline = models.CharField(max_length=200 , default= "Powering Scalable Digital Solutions")
+    description = models.TextField(max_length=5000 , default="We develop innovative platforms, cloud ready systems, and digital products designed for modern businesses. Our expertise spans across software deployment, integration, and optimization empowering you to scale with confidence.")
+    adminemail = models.EmailField(max_length=225 ,blank=False )
+    metaTitle =models.CharField(max_length=100 , default= "CMS")
+    metaDescription =  models.TextField(max_length=5000 , default="We develop innovative platforms, cloud ready systems, and digital products designed for modern businesses. Our expertise spans across software deployment, integration, and optimization empowering you to scale with confidence.")
+    keywords = models.CharField(max_length=500 , default= "CMS")
+    facebook = models.URLField()
+    x = models.URLField()
+    instag = models.URLField()
+    linkedin = models.URLField()
     
+    
+    
+    
+    class Meta:
+        verbose_name_plural = "NovyraSettings"
+    
+    def __str__(self):
+        return f"{self.sitename} settings"

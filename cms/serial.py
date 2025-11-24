@@ -1,5 +1,5 @@
-from rest_framework.serializers import ModelSerializer
-from .models import User , Portfolio ,PortfolioImages , Blog
+from rest_framework.serializers import ModelSerializer ,ImageField
+from .models import User , Portfolio ,PortfolioImages , Blog , NovyraSettings
 from django.contrib.auth.hashers import make_password
 
 class UserSerial(ModelSerializer):
@@ -48,6 +48,7 @@ class UserSerial(ModelSerializer):
         
 
 class PortfolioImageSerial(ModelSerializer):
+    image = ImageField(use_url=True) 
     class Meta:
         model = PortfolioImages
         
@@ -55,29 +56,35 @@ class PortfolioImageSerial(ModelSerializer):
 
 
 class PortfolioSerial(ModelSerializer):
-    images = PortfolioImageSerial(many=True)
+    images = PortfolioImageSerial(many=True , required = False)
     class Meta:
         model = Portfolio
         fields = "__all__"
         
     def create(self, validated_data):
-        images = validated_data.pop("images",None)
+        images_data = self.context['request'].FILES.getlist('images')
+        
         portfolio = Portfolio.objects.create(**validated_data)
-        print(images)
-        for image in images:
-            image_add = PortfolioImages.objects.create(**image)
-            
-            portfolio.images.add(image_add)
-          
-          
-        portfolio.save()   
+        
+        for img in images_data:
+            portfolio_image = PortfolioImages.objects.create(image=img)
+            portfolio.images.add(portfolio_image)
+        
         return portfolio
     
     
 
 class BlogSerial(ModelSerializer):
+    featured_image = ImageField(use_url=True)
     class Meta:
         model = Blog
+        fields = "__all__"
+        
+        
+        
+class NovyrasettingSerial(ModelSerializer):
+    class Meta:
+        model = NovyraSettings
         fields = "__all__"
         
         
